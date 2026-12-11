@@ -51,7 +51,7 @@ const shot = (page, name, full = false) => page.screenshot({ path: `${out}/${nam
   }
   await page.waitForTimeout(1500)
   if (onlyIntro) { await browser.close(); console.log(errors.join('\n') || 'No console errors.'); process.exit(0) }
-  await page.getByRole('button', { name: /skip intro/i }).click()
+  await page.getByRole('button', { name: /skip intro/i }).click({ force: true, timeout: 60000 })
   await page.waitForTimeout(1600)
   await shot(page, '02-entry')
   await page.getByRole('button', { name: /initialize my journey/i }).click()

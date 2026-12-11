@@ -119,7 +119,7 @@ test('completed student: certificate PDF downloads → farewell → logout clear
 
   await page.getByRole('button', { name: /finish journey/i }).click()
   await page.getByRole('button', { name: /exit experience/i }).click({ timeout: 45_000 })
-  await expect(page.getByText(/anu/i).first()).toBeVisible({ timeout: 45_000 })
+  await expect(page.getByRole('heading', { name: /goodbye,\s*anu/i })).toBeVisible({ timeout: 45_000 })
 
   // After logout a refresh must not drop the next visitor into this student's dashboard
   await page.reload()
